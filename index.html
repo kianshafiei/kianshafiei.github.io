@@ -283,8 +283,8 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <section id="p00" class="slide proj flip" data-title="Design agent">
   <div class="inner">
     <div class="media rv">
-      <img class="main" src="assets/img/ra_render.jpg" alt="AI render of the test house with the agent's results: three doors and the stair fail, the kitchen door passes" loading="lazy" style="object-fit:contain;background:#f4eeee">
-      <div class="row"><a href="assets/img/ra_plan.jpg" target="_blank"><img src="assets/img/ra_plan.jpg" alt="The real Revit model after the run, failures selected" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/ra_comments.jpg" target="_blank"><img src="assets/img/ra_comments.jpg" alt="The verdict written into the door's own properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/dga_ui.jpg" target="_blank"><img src="assets/img/dga_ui.jpg" alt="Asking a question: the answer with the clause it came from" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
+      <video class="main" src="assets/img/ra_demo.mp4" poster="assets/img/ra_demo_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: the agent checks every door and the stair in a Revit model, cites the clauses and marks the failures" style="object-fit:contain;background:#fff"></video>
+      <div class="row"><a href="assets/img/ra_render.jpg" target="_blank"><img src="assets/img/ra_render.jpg" alt="AI render of the test house with the agent's results: three doors and the stair fail, the kitchen door passes" loading="lazy" style="object-fit:contain;background:#f4eeee"></a><a href="assets/img/ra_comments.jpg" target="_blank"><img src="assets/img/ra_comments.jpg" alt="The verdict written into the door's own properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/dga_ui.jpg" target="_blank"><img src="assets/img/dga_ui.jpg" alt="Asking a question: the answer with the clause it came from" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
     </div>
     <div>
       <div class="num rv">01</div>
@@ -293,7 +293,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <p class="lead rv d2">Architects check stairs, guarding and door widths against the Approved Documents by hand, and errors surface late. It began as an assistant that answers from the documents and shows the clause it used. It then moved into Revit, where it reads the model, picks the regulations for the project's location (England, or local rules abroad), checks each door and stair, and marks it pass or fail for the architect to review. I tested it on a house I designed that is being built in Isfahan.</p>
       <div class="stats rv d3"><div><b>Cites</b><small>the clause behind every answer</small></div><div><b>Checks</b><small>the live Revit model, not a description of it</small></div><div><b>Runs locally</b><small>when drawings can't leave the office</small></div></div>
       <div class="tags rv d3"><span>LLM agents</span><span>Revit API</span><span>C#</span><span>Python</span><span>Retrieval</span></div>
-      <p class="note rv d4" style="margin:0 0 .8em">Cover: AI render (ChatGPT) made from the real Revit test model and the agent's actual results; the thumbnails show the model and tool themselves.</p>
+      <p class="note rv d4" style="margin:0 0 .8em">Video: a real run in Revit 2027, trimmed and captioned. First thumbnail: AI render (ChatGPT) made from the same model and the agent's actual results.</p>
       <a class="link rv d4" href="https://github.com/kianshafiei/revit-agent" target="_blank" rel="noopener">Revit add-in on GitHub →</a><br>
       <a class="link rv d4" href="https://github.com/kianshafiei/design-guidance-agent" target="_blank" rel="noopener">Agent and evaluation on GitHub →</a>
     </div>
