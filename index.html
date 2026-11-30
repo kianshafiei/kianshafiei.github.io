@@ -261,7 +261,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
     <h2 class="rv d1" style="margin-bottom:.2em">Selected work</h2>
     <p class="lead rv d1" style="margin-bottom:1.2em">AI and computational design first, then architecture, interiors and visualisation.</p>
     <div class="toc-grid">
-      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_plan.jpg" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
+      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_render.jpg" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
       <a class="toc-item rv d1" href="#p01"><img src="assets/img/shading.jpg" alt="" loading="lazy"><span class="tn">02</span><span class="cap"><span class="tt">Daylight surrogate</span><span class="tk">AI + parametric façade</span></span></a>
       <a class="toc-item rv d1" href="#p02"><img src="assets/img/gugg_render.jpg" alt="" loading="lazy"><span class="tn">03</span><span class="cap"><span class="tt">Parametric Guggenheim Bilbao</span><span class="tk">Complex geometry from open data</span></span></a>
       <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
@@ -283,8 +283,8 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <section id="p00" class="slide proj flip" data-title="Design agent">
   <div class="inner">
     <div class="media rv">
-      <img class="main" src="assets/img/ra_plan.jpg" alt="The test house in Revit after the agent ran, with the failing doors and stair selected" loading="lazy" style="object-fit:contain;background:#fff">
-      <div class="row"><a href="assets/img/dga_ui.jpg" target="_blank"><img src="assets/img/dga_ui.jpg" alt="Asking a question: the answer with the clause it came from" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/ra_comments.jpg" target="_blank"><img src="assets/img/ra_comments.jpg" alt="The verdict written into the door's own properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/dga_flow.jpg" target="_blank"><img src="assets/img/dga_flow.jpg" alt="How it works: the model chooses tools, the numbers come from code" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
+      <img class="main" src="assets/img/ra_render.jpg" alt="AI render of the test house with the agent's results: three doors and the stair fail, the kitchen door passes" loading="lazy" style="object-fit:contain;background:#f4eeee">
+      <div class="row"><a href="assets/img/ra_plan.jpg" target="_blank"><img src="assets/img/ra_plan.jpg" alt="The real Revit model after the run, failures selected" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/ra_comments.jpg" target="_blank"><img src="assets/img/ra_comments.jpg" alt="The verdict written into the door's own properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/dga_ui.jpg" target="_blank"><img src="assets/img/dga_ui.jpg" alt="Asking a question: the answer with the clause it came from" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
     </div>
     <div>
       <div class="num rv">01</div>
@@ -293,6 +293,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <p class="lead rv d2">Architects check stairs, guarding and door widths against the Approved Documents by hand, and errors surface late. It began as an assistant that answers from the documents and shows the clause it used. It then moved into Revit, where it reads the model, checks each door and stair, and marks it pass or fail for the architect to review.</p>
       <div class="stats rv d3"><div><b>Cites</b><small>the clause behind every answer</small></div><div><b>Checks</b><small>the live Revit model, not a description of it</small></div><div><b>Runs locally</b><small>when drawings can't leave the office</small></div></div>
       <div class="tags rv d3"><span>LLM agents</span><span>Revit API</span><span>C#</span><span>Python</span><span>Retrieval</span></div>
+      <p class="note rv d4" style="margin:0 0 .8em">Cover: AI render (ChatGPT) made from the real Revit test model and the agent's actual results; the thumbnails show the model and tool themselves.</p>
       <a class="link rv d4" href="https://github.com/kianshafiei/revit-agent" target="_blank" rel="noopener">Revit add-in on GitHub →</a><br>
       <a class="link rv d4" href="https://github.com/kianshafiei/design-guidance-agent" target="_blank" rel="noopener">Agent and evaluation on GitHub →</a>
     </div>
