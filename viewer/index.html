@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design agent results in 3D · Kian Shafiei</title>
+<style>
+@font-face{font-family:Plex;src:url(../assets/fonts/IBMPlexSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(../assets/fonts/IBMPlexSans-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{--paper:#F4F1EA;--ink:#1A1D23;--muted:#5F6673;--navy:#1F3A8A;--line:#d9d4c8;--fail:#C0392B;--review:#D4901E;--pass:#2E7D4F;--none:#B9B4AA}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:Plex,system-ui,sans-serif}
+#app{position:fixed;inset:0}
+canvas{display:block;outline:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;pointer-events:none}
+header a{pointer-events:auto;color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em}
+.panel{position:fixed;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.06);font-size:13px;line-height:1.45}
+#info{top:54px;left:20px;width:300px;padding:16px 18px}
+#info h1{font-size:17px;font-weight:600;margin-bottom:4px}
+#info p{color:var(--muted)}
+.legend{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:14px 0 4px}
+.sw{width:12px;height:12px;border-radius:2px}
+.cnt{color:var(--muted);font-variant-numeric:tabular-nums}
+.toggles{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:5px 9px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#detail{right:20px;top:54px;width:330px;padding:16px 18px;display:none}
+#detail .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:#fff;border-radius:3px;padding:2px 7px;margin-bottom:8px}
+#detail h2{font-size:15px;font-weight:600;margin-bottom:2px}
+#detail .meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+#detail .note{white-space:pre-wrap}
+#hint{left:50%;bottom:18px;transform:translateX(-50%);padding:7px 12px;color:var(--muted);font-size:12px}
+#err{display:none;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 22px;max-width:420px}
+@media (max-width:760px){#info{width:auto;right:20px}#detail{left:20px;right:20px;top:auto;bottom:56px;width:auto}#hint{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app"></div>
+<header><a href="../#p00">← Kian Shafiei</a></header>
+<div id="info" class="panel">
+  <h1>Design agent results in 3D</h1>
+  <p id="sub">Loading the model…</p>
+  <div class="legend" id="legend"></div>
+  <div class="toggles">
+    <button id="tWalls" class="on">Walls</button>
+    <button id="tXray">X-ray</button>
+    <button id="tFit">Reset view</button>
+  </div>
+</div>
+<div id="detail" class="panel"></div>
+<div id="hint" class="panel">Click a door or stair to see the verdict and the clause behind it · drag to orbit · scroll to zoom</div>
+<div id="err" class="panel"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const COLORS = { FAIL: 0xC0392B, REVIEW: 0xD4901E, PASS: 0x2E7D4F };
+const BASE = { Wall: 0xEDE9E0, Floor: 0xD8D2C4, Roof: 0xD8D2C4, Door: 0xB9B4AA, Window: 0xA9C4D8, Stair: 0xB9B4AA, Railing: 0x9A958C };
+const LABEL = { FAIL: 'Fails', REVIEW: 'Needs review', PASS: 'Passes' };
+const params = new URLSearchParams(location.search);
+const src = params.get('scene') || '../assets/scenes/demo_house.json';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0xF4F1EA);
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 500);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc8b8, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(8, 14, 6); scene.add(sun);
+
+const groups = { walls: [], picks: [] };
+let box = new THREE.Box3(), selected = null;
+
+function fit() {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.y, s.z);
+  camera.position.set(c.x + r * 0.9, c.y + r * 1.0, c.z + r * 1.15);
+  controls.target.copy(c); controls.update();
+}
+
+function material(color, opts = {}) {
+  return new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...opts });
+}
+
+function build(data) {
+  const counts = { FAIL: 0, REVIEW: 0, PASS: 0 };
+  for (const e of data.elements) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(e.v, 3));
+    g.setIndex(e.i); g.computeVertexNormals();
+    const st = e.status || '';
+    if (counts[st] !== undefined) counts[st]++;
+    const color = COLORS[st] ?? BASE[e.category] ?? 0xcccccc;
+    const isWall = e.category === 'Wall';
+    const mesh = new THREE.Mesh(g, material(color, isWall ? { transparent: true, opacity: 1 } : {}));
+    mesh.userData = e;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: 0x3a3d44, transparent: true, opacity: 0.35 }));
+    mesh.add(edges);
+    scene.add(mesh);
+    box.expandByObject(mesh);
+    if (isWall) groups.walls.push(mesh);
+    if (['Door', 'Stair', 'Railing', 'Window'].includes(e.category)) groups.picks.push(mesh);
+  }
+  const checked = counts.FAIL + counts.REVIEW + counts.PASS;
+  document.getElementById('sub').textContent = `${data.model} · exported from Revit by the add-in · ${checked} elements checked`;
+  document.getElementById('legend').innerHTML = ['FAIL', 'REVIEW', 'PASS'].map(k =>
+    `<span class="sw" style="background:#${COLORS[k].toString(16).padStart(6, '0')}"></span><span>${LABEL[k]}</span><span class="cnt">${counts[k]}</span>`).join('') +
+    `<span class="sw" style="background:#B9B4AA"></span><span>Not checked</span><span class="cnt"></span>`;
+  const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const grid = new THREE.GridHelper(Math.ceil(Math.max(sz.x, sz.z) * 2.4), Math.ceil(Math.max(sz.x, sz.z) * 2.4), 0xcfc8b8, 0xe3ddd0);
+  grid.position.set(c.x, box.min.y - 0.002, c.z); scene.add(grid);
+  fit();
+}
+
+function show(e) {
+  const d = document.getElementById('detail');
+  if (!e) { d.style.display = 'none'; return; }
+  const col = COLORS[e.status] ? '#' + COLORS[e.status].toString(16).padStart(6, '0') : '#8a857c';
+  d.innerHTML = `<span class="tag" style="background:${col}">${e.status ? LABEL[e.status].toUpperCase() : 'NOT CHECKED'}</span>
+    <h2>${e.category}: ${escape(e.name)}</h2><div class="meta">Revit element ${e.id}</div>
+    <div class="note">${e.note ? escape(e.note) : 'The agent did not check this element.'}</div>`;
+  d.style.display = 'block';
+}
+const escape = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', ev => down = [ev.clientX, ev.clientY]);
+renderer.domElement.addEventListener('pointerup', ev => {
+  if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 4) return;
+  ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const targets = groups.picks.concat(groups.walls.filter(w => w.visible && w.material.opacity > 0.5));
+  const hit = ray.intersectObjects(targets, false)[0];
+  if (selected) selected.material.emissive.setHex(0x000000);
+  selected = hit && groups.picks.includes(hit.object) ? hit.object : null;
+  if (selected) selected.material.emissive.setHex(0x222222);
+  show(selected ? selected.userData : null);
+});
+
+const tWalls = document.getElementById('tWalls'), tXray = document.getElementById('tXray');
+tWalls.onclick = () => { const on = !tWalls.classList.toggle('on') ? false : true; groups.walls.forEach(w => w.visible = on); };
+tXray.onclick = () => { const on = tXray.classList.toggle('on'); groups.walls.forEach(w => { w.material.opacity = on ? 0.18 : 1; w.material.depthWrite = !on; }); };
+document.getElementById('tFit').onclick = fit;
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(build).catch(e => {
+  const el = document.getElementById('err'); el.style.display = 'block';
+  el.textContent = 'Could not load the model export (' + e.message + ').';
+});
+</script>
+</body>
+</html>
