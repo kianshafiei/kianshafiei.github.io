@@ -44,7 +44,7 @@ button.on{background:var(--navy);border-color:var(--navy);color:#fff}
   <div class="legend" id="legend"></div>
   <div class="toggles">
     <button id="tWalls" class="on">Walls</button>
-    <button id="tXray">X-ray</button>
+    <button id="tXray" class="on">X-ray</button>
     <button id="tFit">Reset view</button>
   </div>
 </div>
@@ -99,7 +99,7 @@ function build(data) {
     if (counts[st] !== undefined) counts[st]++;
     const color = COLORS[st] ?? BASE[e.category] ?? 0xcccccc;
     const isWall = e.category === 'Wall';
-    const mesh = new THREE.Mesh(g, material(color, isWall ? { transparent: true, opacity: 1 } : {}));
+    const mesh = new THREE.Mesh(g, material(color, isWall ? { transparent: true, opacity: 0.18, depthWrite: false } : {}));
     mesh.userData = e;
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: 0x3a3d44, transparent: true, opacity: 0.35 }));
     mesh.add(edges);
