@@ -218,6 +218,21 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 }
 @media(max-width:540px){.villa-sheet{grid-template-columns:1fr;grid-auto-rows:220px}.villa-stage{height:42vh;min-height:250px}.villa-facts{gap:10px}}
 @media(prefers-reduced-motion:reduce){.villa-stage img{transition:none}}
+
+/* Portrait drawings and renders keep their full composition. */
+.proj .media.portrait-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);height:min(62vh,640px);gap:10px}
+.portrait-set>.main{grid-column:1;grid-row:1;width:100%;height:100%;object-fit:contain;background:#e7e5de}
+.portrait-set>.row{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);height:100%;min-height:0;gap:10px}
+.portrait-set>.row>*{min-height:0;height:100%;overflow:hidden;background:#f5f4f0;border-radius:3px}
+.portrait-set>.row img{width:100%;height:100%;min-height:0;object-fit:contain;background:#f5f4f0}
+.portrait-set>.row a img{height:100%}
+@media(max-width:900px){
+  .proj .media.portrait-set{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto}
+  .portrait-set>.main{grid-column:1;grid-row:1;height:52vh;min-height:300px}
+  .portrait-set>.row{grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:110px;height:auto}
+  .portrait-set>.row>*{height:110px}
+}
+@media(max-width:540px){.portrait-set>.main{height:45vh;min-height:270px}.portrait-set>.row{grid-auto-rows:85px}.portrait-set>.row>*{height:85px}}
 </style>
 </head>
 <body>
@@ -241,6 +256,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       </div>
       <div class="btns rv d4">
         <a class="btn solid" href="assets/Kian_Shafiei_CV.pdf" download>Download CV</a>
+        <a class="btn" href="assets/Kian_Shafiei_Portfolio.pdf" download>Download portfolio</a>
         <a class="btn" href="#contents">See projects</a>
         <a class="btn" href="https://www.linkedin.com/in/kianshafiei" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/kianshafiei" target="_blank" rel="noopener">GitHub</a>
@@ -259,30 +275,30 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="kicker rv">Curriculum vitae</div>
       <h2 class="rv d1">Experience</h2>
       <ul class="tl">
-        <li class="rv d1"><div class="when">Mar 2025 – Mar 2026 · Remote</div><h3>Machine Learning Intern, Aiolearn</h3>
-          <p>Built, tested and evaluated machine learning models in Python; contributed to team work on an LLM and a GAN.</p></li>
-        <li class="rv d2"><div class="when">Jan 2024 – Jan 2025 · Isfahan</div><h3>Architectural Technician (internship), Laari Studio</h3>
-          <p>Plans, sections, elevations and details for residential and commercial buildings.</p></li>
-        <li class="rv d3"><div class="when">Jan 2020 – Jan 2024 · Isfahan</div><h3>Architectural Design and Site Supervision, Tarh va Takmil</h3>
-          <p>Designed Villa 001 in Revit from brief to construction drawings; specified prefabricated windows and stairs; checked built work against drawings with engineers and subcontractors.</p></li>
+        <li class="rv d1"><div class="when">Mar 2026 – present</div><h3>Freelance AI Developer &amp; Computational Designer</h3><p>Built a Revit checking add-in and a curved-façade daylight workflow in Grasshopper and Dynamo.</p></li>
+        <li class="rv d2"><div class="when">Mar 2025 – Mar 2026 · remote</div><h3>Machine Learning Intern · Aiolearn</h3><p>Built and evaluated Python ML models; contributed to an LLM and a GAN.</p></li>
+        <li class="rv d2"><div class="when">Sep 2025 – Sep 2026 · part-time, ad hoc</div><h3>Site Management Work Shadowing · Galliford Try</h3><p>Observed inspections, health and safety practice and trade coordination on London sites.</p></li>
+        <li class="rv d3"><div class="when">Jan 2024 – Jan 2025</div><h3>Architectural Technician Intern · Laari Studio</h3><p>Produced plans, sections, elevations and details for residential and commercial work.</p></li>
+        <li class="rv d3"><div class="when">Jan 2020 – Jan 2024 · alongside degree</div><h3>Design &amp; Site Supervision · Tarh and Takmil</h3><p>Produced Revit construction drawings and coordinated changes with engineers and site teams.</p></li>
       </ul>
     </div>
     <div>
       <h2 class="rv d1" style="margin-top:1.35em">Education</h2>
       <div class="edu rv d2">
         <div><b>MSc Applied AI for Engineering, Distinction</b><span>2025 – 2026</span></div>
-        <div style="border:0;padding-top:0;color:var(--muted);font-size:.88rem">University of Greenwich · dissertation: AI-driven 3D model retrieval for design briefs (85%)</div>
+        <div style="border:0;padding-top:0;color:var(--muted);font-size:.88rem">University of Greenwich · AI-driven 3D model retrieval for design briefs</div>
         <div><b>B.E. Architecture, Distinction</b><span>2020 – 2024</span></div>
         <div style="border:0;padding-top:0;color:var(--muted);font-size:.88rem">Art University of Isfahan · four-year degree</div>
       </div>
       <h2 class="rv d2" style="font-size:clamp(1.5rem,2.4vw,2rem);margin-top:1.2em">Tools</h2>
       <dl class="tools rv d3">
         <dt>Computational</dt><dd>Rhino, Grasshopper, Dynamo, Python / RhinoCommon</dd>
-        <dt>BIM</dt><dd>Revit (Architecture and Structure), AutoCAD, SketchUp</dd>
-        <dt>AI and code</dt><dd>Python, PyTorch, scikit-learn, LLM pipelines, APIs, Git, pytest</dd>
-        <dt>Visualisation</dt><dd>Enscape, V-Ray, Lumion, Photoshop</dd>
-        <dt>Also</dt><dd>CITB HS&amp;E (Managers and Professionals) · full UK driving licence · English, Persian</dd>
+        <dt>BIM</dt><dd>Revit (Autodesk-certified instructor), Revit API, AutoCAD</dd>
+        <dt>AI and code</dt><dd>Python, C#, PyTorch, scikit-learn, LLM retrieval, Git, pytest</dd>
+        <dt>Visualisation</dt><dd>3ds Max, V-Ray, Enscape, D5, Photoshop</dd>
+        <dt>Also</dt><dd>Full UK driving licence · English and Persian</dd>
       </dl>
+      <a class="link rv d4" href="assets/Kian_Shafiei_CV.pdf" download style="display:inline-block;margin-top:1.4em">Download one-page CV →</a>
     </div>
   </div>
 </section>
@@ -323,7 +339,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="num rv">01</div>
       <div class="kicker rv d1">AI agent · Revit · Approved Documents</div>
       <h2 class="rv d1">Design agent in Revit</h2>
-      <p class="lead rv d2">Architects check stairs, guarding and door widths against the Approved Documents by hand, and errors surface late. It began as an assistant that answers from the documents and shows the clause it used. It then moved into Revit, where it reads the model, picks the regulations for the project's location (England, or local rules abroad), checks each door and stair, and marks it pass or fail for the architect to review. I tested it on a house I designed that is being built in Isfahan.</p>
+      <p class="lead rv d2">Checking doors, stairs and guarding against regulations by hand is slow and easy to miss. I built a C# Revit add-in that reads the model, checks elements against the relevant rules, and marks each pass, fail or review. An LLM selects a check and cites its clause; tested code performs the calculations. I tested it on Villa 001.</p>
       <div class="stats rv d3"><div><b>Cites</b><small>the clause behind every answer</small></div><div><b>Checks</b><small>the live Revit model, not a description of it</small></div><div><b>Runs locally</b><small>when drawings can't leave the office</small></div></div>
       <div class="tags rv d3"><span>LLM agents</span><span>Revit API</span><span>C#</span><span>Python</span><span>Retrieval</span></div>
       <p class="note rv d4" style="margin:0 0 .8em">Video: a real run in Revit 2027, trimmed and captioned. First thumbnail: AI render (ChatGPT) made from the same model and the agent's actual results.</p>
@@ -337,7 +353,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <!-- 3 · DAYLIGHT SURROGATE -->
 <section id="p01" class="slide proj" data-title="Daylight surrogate">
   <div class="inner">
-    <div class="media rv">
+    <div class="media portrait-set rv">
       <img class="main" src="assets/img/shading.jpg" alt="Curved office façade with shading that changes with orientation" loading="lazy">
       <div class="row"><img src="assets/img/dsur_curve.jpg" alt="Curved façade with the AI daylight map on the top floor" loading="lazy"><img src="assets/img/dsur_steps.gif" alt="The curved façade built step by step in Rhino and Grasshopper" loading="lazy"><img src="assets/img/dsur_acc.jpg" alt="Surrogate accuracy against the simulator" loading="lazy" style="object-fit:contain;background:#fff"></div>
     </div>
@@ -345,7 +361,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="num rv">02</div>
       <div class="kicker rv d1">AI + parametric façade</div>
       <h2 class="rv d1">Daylight surrogate</h2>
-      <p class="lead rv d2">It started from a real brief: shading that changes with orientation, deeper and denser where the sun is harsher. Here every bay of a curved office block faces a different way, and a neural network trained on 4,000 simulated designs predicts daylight on every desk and the solar gain through the glass, then tunes louvres and fins bay by bay, live in Grasshopper and in Dynamo for Revit.</p>
+      <p class="lead rv d2">A curved office façade needed shading that responds to each bay's orientation. I trained a neural network on 4,000 simulated designs to predict daylight and solar gain, then used it to tune louvres and fins bay by bay in Grasshopper and Dynamo for Revit.</p>
       <div class="stats rv d3"><div><b>0.997</b><small>R² on unseen designs</small></div><div><b>~55×</b><small>faster than the simulator</small></div><div><b>8 bays</b><small>optimised in ~1 s</small></div></div>
       <div class="tags rv d3"><span>Rhino 8</span><span>Grasshopper</span><span>Dynamo</span><span>Python</span><span>Neural network</span><span>Optimisation</span></div>
       <a class="link rv d4" href="https://github.com/kianshafiei/daylight-surrogate" target="_blank" rel="noopener">Code and method on GitHub →</a>
@@ -428,7 +444,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="num rv">05</div>
       <div class="kicker rv d1">AI in the design workflow · MSc research 85% · Archibest honourable mention</div>
       <h2 class="rv d1">Tantallon coastal library &amp; café</h2>
-      <p class="lead rv d2">My MSc research put AI inside the design process and tested it on one brief: a landform library and café set into the clifftop at Tyninghame, facing Tantallon Castle. CROFT turns the written brief into structured queries with LLM steps, retrieves 3D models through the Sketchfab API and puts each to the designer to keep or reject. The concept itself was generated with AI and curated against six rules from the Hebridean blackhouse: twelve logged interactions, three rejected directions, every output checked by hand.</p>
+      <p class="lead rv d2">For my MSc project, I designed a library and café set into the clifftop facing Tantallon Castle. I also built CROFT: an LLM workflow that turns a brief into 3D precedent searches, retrieves models through the Sketchfab API, and asks the designer to accept or reject each result. I logged twelve design interactions, rejected three directions, and checked the final concept against six rules from the Hebridean blackhouse.</p>
       <div class="stats rv d3"><div><b>Honourable mention</b><small>Archibest Vernacular AI Architecture 2026</small></div><div><b>85%</b><small>MSc research, logbook used as the exemplar</small></div></div>
       <div class="tags rv d3"><span>Python</span><span>LLMs</span><span>REST APIs</span><span>Generative AI</span><span>Human in the loop</span></div>
     </div>
@@ -438,7 +454,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <!-- 5 · STONE FAÇADE -->
 <section id="p04" class="slide proj flip" data-title="Stone façade">
   <div class="inner">
-    <div class="media rv">
+    <div class="media portrait-set rv">
       <img class="main" src="assets/img/stone.jpg" alt="Stone façade with chamfered panels" loading="lazy">
       <div class="row contain"><img src="assets/img/stone_axo.jpg" alt="Panel nesting on the stone slab" loading="lazy"><img src="assets/img/stone_grid.jpg" alt="Selected panels in the façade bay" loading="lazy"><img src="assets/img/stone_detail.jpg" alt="Chamfered corners forming a diamond void" loading="lazy"></div>
     </div>
@@ -455,7 +471,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <!-- 6 · BRIDGE -->
 <section id="p05" class="slide proj" data-title="Bridge roof">
   <div class="inner">
-    <div class="media rv">
+    <div class="media portrait-set rv">
       <img class="main" src="assets/img/bridge.jpg" alt="Bridge with a curved roof skin between two buildings" loading="lazy">
       <div class="row"><img src="assets/img/bridge_cafe.jpg" alt="Café inside the bridge under the roof skin" loading="lazy"><img src="assets/img/bridge_wide.jpg" alt="Bridge seen from the plaza" loading="lazy"><img src="assets/img/hero.jpg" alt="Sketch and render of the bridge" loading="lazy"></div>
     </div>
@@ -478,7 +494,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 
 <section id="p09" class="slide proj" data-title="Façade">
   <div class="inner">
-    <div class="media rv">
+    <div class="media portrait-set rv">
       <img class="main" src="assets/img/fd_1.jpg" alt="Apartment façade by day" loading="lazy">
       <div class="row"><img src="assets/img/fd_2.jpg" alt="Façade, corner view" loading="lazy"><img src="assets/img/fd_3.jpg" alt="Façade, street level" loading="lazy"><img src="assets/img/night1.jpg" alt="Night façade" loading="lazy"></div>
     </div>
@@ -494,7 +510,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 
 <section id="p10" class="slide proj flip" data-title="Night façade">
   <div class="inner">
-    <div class="media rv">
+    <div class="media portrait-set rv">
       <img class="main" src="assets/img/fn_main.jpg" alt="Residential façade lit at night" loading="lazy">
       <div class="row"><img src="assets/img/fn_2.jpg" alt="Entrance at night" loading="lazy"><img src="assets/img/fn_3.jpg" alt="Façade detail" loading="lazy"><img src="assets/img/fn_4.jpg" alt="Upper storeys" loading="lazy"></div>
     </div>
@@ -586,6 +602,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <a class="btn" href="https://www.linkedin.com/in/kianshafiei" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/kianshafiei" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="assets/Kian_Shafiei_CV.pdf" download>Download CV</a>
+      <a class="btn" href="assets/Kian_Shafiei_Portfolio.pdf" download>Download portfolio</a>
       <a class="btn" href="assets/Kian_Shafiei_Visualisation_Portfolio.pdf" target="_blank" rel="noopener">Visualisation portfolio</a>
     </div>
     <svg class="rv d4 sym" xmlns="http://www.w3.org/2000/svg" width="1127" height="370" viewBox="0 0 1127 370" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M10.0 360 V168.3 L16.0 165.0 V360 M19.9 360 V160.7 L26.4 157.1 V360 M30.9 360 V153.5 L38.7 149.2 V360 M44.0 360 V146.5 L53.4 141.3 V360 M59.5 360 V139.7 L70.9 133.4 V360 M78.0 360 V133.1 L91.8 125.5 V360 M100.1 360 V126.7 L116.5 117.6 V360 M126.2 360 V120.4 L145.5 109.7 V360 M156.7 360 V114.2 L179.3 101.8 V360 M192.3 360 V108.2 L218.3 93.9 V360 M233.5 360 V102.4 L263.1 86.1 V360 M280.9 360 V96.6 L314.4 78.2 V360 M335.1 360 V91.0 L372.7 70.3 V360 M396.8 360 V85.4 L438.7 62.4 V360 M466.8 360 V80.0 L513.2 54.5 V360 M545.9 360 V74.7 L597.1 46.6 V360 M635.2 360 V69.6 L691.3 38.7 V360 M735.6 360 V64.5 L796.9 30.8 V360 M848.5 360 V59.5 L915.0 22.9 V360 M975.2 360 V54.6 L1047.2 15.0 V360"/><path d="M0 360 H1127"/></svg>
