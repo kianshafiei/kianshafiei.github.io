@@ -185,11 +185,39 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
   .toc h2{margin-top:.1em}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-#villa-view{object-fit:contain;background:#f3f2ef;height:min(50vh,520px)}
-#villa-caption{font-size:.83rem;margin-top:.4rem}
-.villa-images{display:flex;gap:.4rem .9rem;flex-wrap:wrap}
-.villa-images a{font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
-.villa-images [aria-current]{font-weight:700}
+/* Villa 001: an automatic visual story, then the working drawings. */
+.villa-story .inner{grid-template-columns:minmax(0,1.5fr) minmax(300px,.9fr)}
+.villa-stage{position:relative;height:min(56vh,590px);overflow:hidden;border-radius:5px;background:#242a32}
+.villa-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.15s ease}
+.villa-stage img.is-active{opacity:1}
+.villa-stage img.villa-render{object-fit:contain;background:#e9e7df}
+.villa-stage::after{content:"";position:absolute;inset:auto 0 0;height:30%;pointer-events:none;background:linear-gradient(transparent,rgba(12,18,28,.72))}
+.villa-stage-label{position:absolute;z-index:2;left:22px;bottom:20px;color:#fff;font-size:.83rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.villa-storyline{display:flex;gap:5px;margin-top:12px}
+.villa-storyline span{height:4px;flex:1;background:#c9cbd0;border-radius:99px;transition:background .4s}
+.villa-storyline span.is-active{background:var(--navy)}
+.villa-story-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.villa-story-control small{color:var(--muted);font-size:.75rem}
+.villa-story-control button{background:none;border:0;color:var(--navy);font:600 .78rem Plex,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.villa-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.25em 0}
+.villa-facts div{border-top:1px solid var(--line);padding-top:8px}
+.villa-facts b{display:block;color:var(--navy);font-size:.87rem}
+.villa-facts span{display:block;color:var(--muted);font-size:.83rem}
+.villa-drawings .inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)}
+.villa-sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:min(66vh,660px)}
+.villa-sheet figure{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.villa-sheet img{min-height:0;width:100%;height:100%;object-fit:contain;padding:6px}
+.villa-sheet figcaption{padding:5px 10px 7px;font-size:.72rem;font-weight:600;color:var(--navy);background:#f6f5f1}
+.villa-worklist{list-style:none;margin:1.25em 0}
+.villa-worklist li{border-top:1px solid var(--line);padding:9px 0;font-size:.92rem}
+.villa-worklist b{color:var(--navy)}
+@media(max-width:900px){
+  .villa-story .inner,.villa-drawings .inner{grid-template-columns:1fr}
+  .villa-stage{height:50vh;min-height:300px}
+  .villa-sheet{height:auto;grid-auto-rows:210px}
+}
+@media(max-width:540px){.villa-sheet{grid-template-columns:1fr;grid-auto-rows:220px}.villa-stage{height:42vh;min-height:250px}.villa-facts{gap:10px}}
+@media(prefers-reduced-motion:reduce){.villa-stage img{transition:none}}
 </style>
 </head>
 <body>
@@ -269,10 +297,10 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_render.jpg" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
       <a class="toc-item rv d1" href="#p01"><img src="assets/img/shading.jpg" alt="" loading="lazy"><span class="tn">02</span><span class="cap"><span class="tt">Daylight surrogate</span><span class="tk">AI + parametric façade</span></span></a>
       <a class="toc-item rv d1" href="#p02"><img src="assets/img/gugg_render.jpg" alt="" loading="lazy"><span class="tn">03</span><span class="cap"><span class="tt">Parametric Guggenheim Bilbao</span><span class="tk">Complex geometry from open data</span></span></a>
-      <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
-      <a class="toc-item rv d1" href="#p04"><img src="assets/img/stone.jpg" alt="" loading="lazy"><span class="tn">05</span><span class="cap"><span class="tt">Stone façade</span><span class="tk">Constraint → rule</span></span></a>
-      <a class="toc-item rv d2" href="#p05"><img src="assets/img/bridge.jpg" alt="" loading="lazy"><span class="tn">06</span><span class="cap"><span class="tt">Bridge roof skin</span><span class="tk">Commercial complex</span></span></a>
-      <a class="toc-item rv d2" href="#p07"><img src="assets/img/villa-corner.webp" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
+      <a class="toc-item rv d1" href="#p07"><img src="assets/img/villa-frame.webp" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
+      <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">05</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
+      <a class="toc-item rv d1" href="#p04"><img src="assets/img/stone.jpg" alt="" loading="lazy"><span class="tn">06</span><span class="cap"><span class="tt">Stone façade</span><span class="tk">Constraint → rule</span></span></a>
+      <a class="toc-item rv d2" href="#p05"><img src="assets/img/bridge.jpg" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Bridge roof skin</span><span class="tk">Commercial complex</span></span></a>
       <a class="toc-item rv d3" href="#p09"><img src="assets/img/fd_1.jpg" alt="" loading="lazy"><span class="tn">08</span><span class="cap"><span class="tt">Apartment façade</span><span class="tk">Visualisation · residential</span></span></a>
       <a class="toc-item rv d3" href="#p10"><img src="assets/img/fn_main.jpg" alt="" loading="lazy"><span class="tn">09</span><span class="cap"><span class="tt">Residential façade at night</span><span class="tk">Visualisation · lighting</span></span></a>
       <a class="toc-item rv d3" href="#p11"><img src="assets/img/ri_main.jpg" alt="" loading="lazy"><span class="tn">10</span><span class="cap"><span class="tt">Living, dining and kitchen</span><span class="tk">Visualisation · residential interior</span></span></a>
@@ -345,6 +373,51 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 </section>
 
 
+<!-- 4 · VILLA 001 -->
+<section id="p07" class="slide proj villa-story" data-title="Villa 001 · build story">
+  <div class="inner">
+    <div class="media rv">
+      <div class="villa-stage" aria-label="Villa 001 construction and design visualisation sequence">
+        <img class="is-active" src="assets/img/villa-frame.webp" alt="Concrete columns and temporary supports beneath slab formwork during early construction" loading="lazy">
+        <img src="assets/img/villa-grounds.webp" alt="Side elevation and curved landscape walls under construction" loading="lazy">
+        <img src="assets/img/villa-entrance.webp" alt="Recessed entrance and stone-clad front elevation during construction" loading="lazy">
+        <img src="assets/img/villa-corner.webp" alt="Corner glazing and stone cladding beside the terrace frame during construction" loading="lazy">
+        <img class="villa-render" src="assets/img/villa.jpg" alt="Design visualisation showing the intended villa and terrace" loading="lazy">
+        <span id="villa-stage-label" class="villa-stage-label">01 / Concrete frame</span>
+      </div>
+      <div class="villa-storyline" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
+      <div class="villa-story-control"><small>Construction progress → design intent · different site viewpoints</small><button id="villa-toggle" type="button" aria-pressed="false">Pause sequence</button></div>
+    </div>
+    <div class="rv d1">
+      <div class="num">04</div>
+      <div class="kicker">Built work · residential</div>
+      <h2>Villa 001</h2>
+      <p class="lead">From Revit design and construction drawings to the building taking shape on site. These photographs trace the concrete frame, landscape works, cladding and glazing. The last image is the design visualisation, showing the intended completed scheme.</p>
+      <div class="villa-facts"><div><b>188 m²</b><span>House designed in Revit</span></div><div><b>Design → site</b><span>Drawings and early construction checks</span></div></div>
+      <p class="note">I worked with engineers and subcontractors during early construction. The later photographs document progress after my involvement ended.</p>
+      <div class="tags"><span>Revit</span><span>Construction drawings</span><span>Site coordination</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="p07-drawings" class="slide proj villa-drawings" data-title="Villa 001 · drawings">
+  <div class="inner">
+    <div class="villa-sheet rv">
+      <figure><img src="assets/img/villa-site-plan.webp" alt="CAD site plan showing the house footprint and curved landscape layout" loading="lazy"><figcaption>01 / Site layout</figcaption></figure>
+      <figure><img src="assets/img/villa_plan.jpg" alt="Villa ground-floor plan" loading="lazy"><figcaption>02 / Floor plan</figcaption></figure>
+      <figure><img src="assets/img/villa_window.jpg" alt="Prefabricated window panel drawing" loading="lazy"><figcaption>03 / Window specification</figcaption></figure>
+      <figure><img src="assets/img/villa_stair.jpg" alt="Prefabricated stair drawing" loading="lazy"><figcaption>04 / Stair specification</figcaption></figure>
+    </div>
+    <div class="rv d1">
+      <div class="kicker">Villa 001 · behind the images</div>
+      <h2>Designed to be built</h2>
+      <p class="lead">The project carried through from the spatial design into a coordinated drawing set. The site plan follows the landscape geometry; the floor plan and component drawings set out how the house, windows and stairs were to be made.</p>
+      <ul class="villa-worklist"><li><b>Design:</b> modelled the 188 m² residence in Revit.</li><li><b>Documentation:</b> produced construction drawings and specifications for prefabricated windows and stairs.</li><li><b>On site:</b> checked early works with engineers and subcontractors.</li></ul>
+      <p class="note">Site photographs show work in progress, not a completed as-built project.</p>
+    </div>
+  </div>
+</section>
+
 <section id="p03" class="slide proj" data-title="Tantallon library">
   <div class="inner">
     <div class="media rv">
@@ -352,7 +425,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><a href="assets/img/tl_1.jpg" target="_blank"><img src="assets/img/tl_1.jpg" alt="Board 1: the building is not seen, it is discovered" loading="lazy"></a><img src="assets/img/croft_models.jpg" alt="3D models retrieved by CROFT for the brief" loading="lazy" style="object-fit:contain;background:#fff"><a href="assets/img/tl_3.jpg" target="_blank"><img src="assets/img/tl_3.jpg" alt="Board 3: the carved section and the AI workflow" loading="lazy"></a></div>
     </div>
     <div>
-      <div class="num rv">04</div>
+      <div class="num rv">05</div>
       <div class="kicker rv d1">AI in the design workflow · MSc research 85% · Archibest honourable mention</div>
       <h2 class="rv d1">Tantallon coastal library &amp; café</h2>
       <p class="lead rv d2">My MSc research put AI inside the design process and tested it on one brief: a landform library and café set into the clifftop at Tyninghame, facing Tantallon Castle. CROFT turns the written brief into structured queries with LLM steps, retrieves 3D models through the Sketchfab API and puts each to the designer to keep or reject. The concept itself was generated with AI and curated against six rules from the Hebridean blackhouse: twelve logged interactions, three rejected directions, every output checked by hand.</p>
@@ -370,7 +443,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row contain"><img src="assets/img/stone_axo.jpg" alt="Panel nesting on the stone slab" loading="lazy"><img src="assets/img/stone_grid.jpg" alt="Selected panels in the façade bay" loading="lazy"><img src="assets/img/stone_detail.jpg" alt="Chamfered corners forming a diamond void" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">05</div>
+      <div class="num rv">06</div>
       <div class="kicker rv d1">Constraint → rule</div>
       <h2 class="rv d1">Stone façade</h2>
       <p class="lead rv d2">Chamfered stone panels had to be cut from fixed slab sizes, and every offcut is stone paid for and wasted. I set the layout up in Grasshopper with slab size and panel profile as inputs, compared aligned, rotated, staggered and mixed nesting, and carried the selected layout onto the façade.</p>
@@ -387,7 +460,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/bridge_cafe.jpg" alt="Café inside the bridge under the roof skin" loading="lazy"><img src="assets/img/bridge_wide.jpg" alt="Bridge seen from the plaza" loading="lazy"><img src="assets/img/hero.jpg" alt="Sketch and render of the bridge" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">06</div>
+      <div class="num rv">07</div>
       <div class="kicker rv d1">Commercial complex</div>
       <h2 class="rv d1">Bridge roof skin</h2>
       <p class="lead rv d2">A bridge links two buildings and holds a café. The pedestrian route had to stay level while the roof skin rises smoothly above the supporting truss. I compared roof profiles against those fixed constraints in Grasshopper, then coordinated the layers as one model in Revit.</p>
@@ -398,19 +471,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 
 <!-- 7 · SHADING -->
 
-<!-- 8 · VILLA -->
-<section id="p07" class="slide proj" data-title="Villa 001">
-  <div class="inner">
-    <div class="media rv"><figure style="margin:0"><a id="villa-full" href="assets/img/villa-corner.webp"><img class="main" id="villa-view" src="assets/img/villa-corner.webp" alt="Corner glazing and stone cladding beside the terrace frame during construction" loading="lazy"></a><figcaption id="villa-caption" aria-live="polite">Corner glazing and stone cladding beside the terrace frame during construction</figcaption></figure><nav aria-label="Villa 001 images" class="villa-images"><a href="assets/img/villa-corner.webp" data-caption="Corner glazing and stone cladding beside the terrace frame during construction">Corner glazing</a><a href="assets/img/villa-entrance.webp" data-caption="Recessed entrance and front elevation during construction">Entrance</a><a href="assets/img/villa-grounds.webp" data-caption="Side elevation and curved landscape walls under construction">Groundworks</a><a href="assets/img/villa-site-plan.webp" data-caption="CAD site plan showing the house footprint and curved landscape layout">Site plan</a><a href="assets/img/villa_plan.jpg" data-caption="Ground-floor plan">Floor plan</a><a href="assets/img/villa_window.jpg" data-caption="Prefabricated window panel drawing">Window detail</a><a href="assets/img/villa_stair.jpg" data-caption="Prefabricated stair drawing">Stair detail</a><a href="assets/img/villa.jpg" data-caption="Design visualisation of the villa and terrace">Design view</a></nav></div>
-    <div>
-      <div class="num rv">07</div>
-      <div class="kicker rv d1">Design → construction</div>
-      <h2 class="rv d1">Villa 001</h2>
-      <p class="lead rv d2">I designed this 188 m² house in Revit and produced the construction drawings, including specifications for the prefabricated windows and stairs. During early construction I checked site work with engineers and subcontractors. The photographs show later progress on the glazing, stone cladding and terrace.</p>
-      <div class="tags rv d3"><span>Revit</span><span>Construction drawings</span><span>Site supervision</span></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 9 · CROFT -->
 
@@ -569,19 +630,43 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 })();
 </script>
 <script>
-const villaLinks = document.querySelectorAll('.villa-images a');
-villaLinks[0].setAttribute('aria-current','true');
-villaLinks.forEach(link => link.addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const view = document.getElementById('villa-view');
-  view.src = link.href;
-  view.alt = link.dataset.caption;
-  document.getElementById('villa-full').href = link.href;
-  document.getElementById('villa-caption').textContent = view.alt;
-  villaLinks.forEach(item => item.removeAttribute('aria-current'));
-  link.setAttribute('aria-current','true');
-}));
+(() => {
+  const section = document.getElementById('p07');
+  const frames = [...section.querySelectorAll('.villa-stage img')];
+  const marks = [...section.querySelectorAll('.villa-storyline span')];
+  const label = document.getElementById('villa-stage-label');
+  const toggle = document.getElementById('villa-toggle');
+  const names = ['Concrete frame', 'Landscape works', 'Stone cladding', 'Corner glazing', 'Design visualisation'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, playing = !reducedMotion.matches, visible = false, timer;
+  function show(index) {
+    current = index;
+    frames.forEach((frame, i) => {
+      frame.classList.toggle('is-active', i === index);
+      frame.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+    });
+    marks.forEach((mark, i) => mark.classList.toggle('is-active', i === index));
+    label.textContent = String(index + 1).padStart(2, '0') + ' / ' + names[index];
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (playing && visible && !document.hidden) timer = setInterval(() => show((current + 1) % frames.length), 3000);
+  }
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    toggle.textContent = playing ? 'Pause sequence' : 'Play sequence';
+    toggle.setAttribute('aria-pressed', String(!playing));
+    schedule();
+  });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) { playing = false; toggle.textContent = 'Play sequence'; toggle.setAttribute('aria-pressed', 'true'); }
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold: .35}).observe(section);
+  if (!playing) { toggle.textContent = 'Play sequence'; toggle.setAttribute('aria-pressed', 'true'); }
+  show(0);
+})();
 </script>
 </body>
 </html>
