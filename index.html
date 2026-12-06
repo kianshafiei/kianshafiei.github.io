@@ -98,8 +98,9 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 .media .main{width:100%;height:min(62vh,640px);object-fit:cover;border-radius:4px}
 .media .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .media .row a{display:block}
-.media .row img{width:100%;height:min(16vh,150px);object-fit:cover;border-radius:3px;background:#fff}
+.media .row img,.media .row video{width:100%;height:min(16vh,150px);object-fit:cover;border-radius:3px;background:#fff}
 .media .row.contain img{object-fit:contain}
+#p00 .media .main{height:auto;aspect-ratio:16/9;object-fit:cover}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0}
 .tags span{font-size:.76rem;padding:4px 10px;border-radius:999px;background:rgba(31,58,138,.08);color:var(--navy);font-weight:600}
 .stats{display:flex;gap:28px;margin:1.1em 0}
@@ -190,7 +191,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 .villa-stage{position:relative;height:min(56vh,590px);overflow:hidden;border-radius:5px;background:#242a32}
 .villa-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.15s ease}
 .villa-stage img.is-active{opacity:1}
-.villa-stage img.villa-render{object-fit:contain;background:#e9e7df}
+.villa-stage img.villa-render{object-fit:cover;background:#e9e7df}
 .villa-stage::after{content:"";position:absolute;inset:auto 0 0;height:30%;pointer-events:none;background:linear-gradient(transparent,rgba(12,18,28,.72))}
 .villa-stage-label{position:absolute;z-index:2;left:22px;bottom:20px;color:#fff;font-size:.83rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .villa-storyline{display:flex;gap:5px;margin-top:12px}
@@ -310,7 +311,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
     <h2 class="rv d1" style="margin-bottom:.2em">Selected work</h2>
     <p class="lead rv d1" style="margin-bottom:1.2em">AI and computational design first, then architecture, interiors and visualisation.</p>
     <div class="toc-grid">
-      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_render.jpg" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
+      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_stair_access_concept.webp" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
       <a class="toc-item rv d1" href="#p01"><img src="assets/img/shading.jpg" alt="" loading="lazy"><span class="tn">02</span><span class="cap"><span class="tt">Daylight surrogate</span><span class="tk">AI + parametric façade</span></span></a>
       <a class="toc-item rv d1" href="#p02"><img src="assets/img/gugg_render.jpg" alt="" loading="lazy"><span class="tn">03</span><span class="cap"><span class="tt">Parametric Guggenheim Bilbao</span><span class="tk">Complex geometry from open data</span></span></a>
       <a class="toc-item rv d1" href="#p07"><img src="assets/img/villa-frame.webp" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
@@ -332,8 +333,8 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <section id="p00" class="slide proj flip" data-title="Design agent">
   <div class="inner">
     <div class="media rv">
-      <video class="main" src="assets/img/ra_demo.mp4" poster="assets/img/ra_demo_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: the agent checks every door and the stair in a Revit model, cites the clauses and marks the failures" style="object-fit:contain;background:#fff"></video>
-      <div class="row"><a href="assets/img/ra_render.jpg" target="_blank"><img src="assets/img/ra_render.jpg" alt="AI render of the test house with the agent's results: three doors and the stair fail, the kitchen door passes" loading="lazy" style="object-fit:contain;background:#f4eeee"></a><a href="assets/img/ra_comments.jpg" target="_blank"><img src="assets/img/ra_comments.jpg" alt="The verdict written into the door's own properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a><a href="assets/img/dga_ui.jpg" target="_blank"><img src="assets/img/dga_ui.jpg" alt="Asking a question: the answer with the clause it came from" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
+      <img class="main" src="assets/img/ra_stair_access_concept.webp" alt="AI concept visualisation of the four-room test house with a hall door opening onto a guarded landing and exterior stair" loading="lazy">
+      <div class="row"><video src="assets/img/ra_demo.mp4" poster="assets/img/ra_demo_poster.jpg" controls playsinline preload="metadata" aria-label="Actual Revit agent run on the original test model"></video><a href="assets/img/ra_stair_access_plan.png" target="_blank" rel="noopener"><img src="assets/img/ra_stair_access_plan.png" alt="Conceptual circulation correction: hall to door to guarded landing to stair" loading="lazy" style="object-fit:contain;background:#f7f6f2"></a><a href="assets/img/ra_comments.jpg" target="_blank" rel="noopener"><img src="assets/img/ra_comments.jpg" alt="Actual verdict written into a door's properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
     </div>
     <div>
       <div class="num rv">01</div>
@@ -342,7 +343,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <p class="lead rv d2">Checking doors, stairs and guarding against regulations by hand is slow and easy to miss. I built a C# Revit add-in that reads the model, checks elements against the relevant rules, and marks each pass, fail or review. An LLM selects a check and cites its clause; tested code performs the calculations. I tested it on Villa 001.</p>
       <div class="stats rv d3"><div><b>Cites</b><small>the clause behind every answer</small></div><div><b>Checks</b><small>the live Revit model, not a description of it</small></div><div><b>Runs locally</b><small>when drawings can't leave the office</small></div></div>
       <div class="tags rv d3"><span>LLM agents</span><span>Revit API</span><span>C#</span><span>Python</span><span>Retrieval</span></div>
-      <p class="note rv d4" style="margin:0 0 .8em">Video: a real run in Revit 2027, trimmed and captioned. First thumbnail: AI render (ChatGPT) made from the same model and the agent's actual results.</p>
+      <p class="note rv d4" style="margin:0 0 .8em">Main image and circulation diagram: conceptual revision showing a door and guarded landing to the stair. The video and properties screenshot show the original Revit test model and its actual checks; dimensions and compliance need checking in that model.</p>
       <a class="link rv d4" href="viewer/">Explore the results in 3D (Three.js) →</a><br>
       <a class="link rv d4" href="https://github.com/kianshafiei/revit-agent" target="_blank" rel="noopener">Revit add-in on GitHub →</a><br>
       <a class="link rv d4" href="https://github.com/kianshafiei/design-guidance-agent" target="_blank" rel="noopener">Agent and evaluation on GitHub →</a>
@@ -398,7 +399,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
         <img src="assets/img/villa-grounds.webp" alt="Side elevation and curved landscape walls under construction" loading="lazy">
         <img src="assets/img/villa-entrance.webp" alt="Recessed entrance and stone-clad front elevation during construction" loading="lazy">
         <img src="assets/img/villa-corner.webp" alt="Corner glazing and stone cladding beside the terrace frame during construction" loading="lazy">
-        <img class="villa-render" src="assets/img/villa.jpg" alt="Design visualisation showing the intended villa and terrace" loading="lazy">
+        <img class="villa-render" src="assets/img/villa_design_wide.webp" alt="Wide AI design visualisation showing the intended villa and terrace" loading="lazy">
         <span id="villa-stage-label" class="villa-stage-label">01 / Concrete frame</span>
       </div>
       <div class="villa-storyline" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>

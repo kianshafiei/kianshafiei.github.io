@@ -17,3 +17,5 @@ python scripts/build_portfolio.py
 ```
 
 Review the resulting PDF pages before publishing. The website itself needs no build step.
+
+The Revit project's revised stair-access image and diagram are conceptual illustrations. The original test model and actual checks remain in the demo video. The wide Villa 001 design image is an AI visualisation; construction photographs are labelled separately.
