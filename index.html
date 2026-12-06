@@ -185,6 +185,11 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
   .toc h2{margin-top:.1em}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+#villa-view{object-fit:contain;background:#f3f2ef;height:min(50vh,520px)}
+#villa-caption{font-size:.83rem;margin-top:.4rem}
+.villa-images{display:flex;gap:.4rem .9rem;flex-wrap:wrap}
+.villa-images a{font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+.villa-images [aria-current]{font-weight:700}
 </style>
 </head>
 <body>
@@ -267,7 +272,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
       <a class="toc-item rv d1" href="#p04"><img src="assets/img/stone.jpg" alt="" loading="lazy"><span class="tn">05</span><span class="cap"><span class="tt">Stone façade</span><span class="tk">Constraint → rule</span></span></a>
       <a class="toc-item rv d2" href="#p05"><img src="assets/img/bridge.jpg" alt="" loading="lazy"><span class="tn">06</span><span class="cap"><span class="tt">Bridge roof skin</span><span class="tk">Commercial complex</span></span></a>
-      <a class="toc-item rv d2" href="#p07"><img src="assets/img/villa.jpg" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
+      <a class="toc-item rv d2" href="#p07"><img src="assets/img/villa-corner.webp" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
       <a class="toc-item rv d3" href="#p09"><img src="assets/img/fd_1.jpg" alt="" loading="lazy"><span class="tn">08</span><span class="cap"><span class="tt">Apartment façade</span><span class="tk">Visualisation · residential</span></span></a>
       <a class="toc-item rv d3" href="#p10"><img src="assets/img/fn_main.jpg" alt="" loading="lazy"><span class="tn">09</span><span class="cap"><span class="tt">Residential façade at night</span><span class="tk">Visualisation · lighting</span></span></a>
       <a class="toc-item rv d3" href="#p11"><img src="assets/img/ri_main.jpg" alt="" loading="lazy"><span class="tn">10</span><span class="cap"><span class="tt">Living, dining and kitchen</span><span class="tk">Visualisation · residential interior</span></span></a>
@@ -396,15 +401,12 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <!-- 8 · VILLA -->
 <section id="p07" class="slide proj" data-title="Villa 001">
   <div class="inner">
-    <div class="media rv">
-      <img class="main" src="assets/img/villa.jpg" alt="Villa 001 with a terrace shade structure and pool" loading="lazy">
-      <div class="row contain"><img src="assets/img/villa_plan.jpg" alt="Ground-floor plan" loading="lazy"><img src="assets/img/villa_window.jpg" alt="Prefabricated window panel" loading="lazy"><img src="assets/img/villa_stair.jpg" alt="Prefabricated stair" loading="lazy"></div>
-    </div>
+    <div class="media rv"><figure style="margin:0"><a id="villa-full" href="assets/img/villa-corner.webp"><img class="main" id="villa-view" src="assets/img/villa-corner.webp" alt="Corner glazing and stone cladding beside the terrace frame during construction" loading="lazy"></a><figcaption id="villa-caption" aria-live="polite">Corner glazing and stone cladding beside the terrace frame during construction</figcaption></figure><nav aria-label="Villa 001 images" class="villa-images"><a href="assets/img/villa-corner.webp" data-caption="Corner glazing and stone cladding beside the terrace frame during construction">Corner glazing</a><a href="assets/img/villa-entrance.webp" data-caption="Recessed entrance and front elevation during construction">Entrance</a><a href="assets/img/villa-grounds.webp" data-caption="Side elevation and curved landscape walls under construction">Groundworks</a><a href="assets/img/villa-site-plan.webp" data-caption="CAD site plan showing the house footprint and curved landscape layout">Site plan</a><a href="assets/img/villa_plan.jpg" data-caption="Ground-floor plan">Floor plan</a><a href="assets/img/villa_window.jpg" data-caption="Prefabricated window panel drawing">Window detail</a><a href="assets/img/villa_stair.jpg" data-caption="Prefabricated stair drawing">Stair detail</a><a href="assets/img/villa.jpg" data-caption="Design visualisation of the villa and terrace">Design view</a></nav></div>
     <div>
       <div class="num rv">07</div>
       <div class="kicker rv d1">Design → construction</div>
       <h2 class="rv d1">Villa 001</h2>
-      <p class="lead rv d2">A 188 m² private residence I designed in Revit from brief to construction drawings, now being built to those drawings: concrete frame, steel beams for the terrace shade structure, and prefabricated window panels and stairs that I specified and ordered.</p>
+      <p class="lead rv d2">I designed this 188 m² house in Revit and produced the construction drawings, including specifications for the prefabricated windows and stairs. During early construction I checked site work with engineers and subcontractors. The photographs show later progress on the glazing, stone cladding and terrace.</p>
       <div class="tags rv d3"><span>Revit</span><span>Construction drawings</span><span>Site supervision</span></div>
     </div>
   </div>
@@ -565,6 +567,21 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
     if(nxt!==cur){e.preventDefault();slides[nxt].scrollIntoView({behavior:'smooth'});}
   });
 })();
+</script>
+<script>
+const villaLinks = document.querySelectorAll('.villa-images a');
+villaLinks[0].setAttribute('aria-current','true');
+villaLinks.forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const view = document.getElementById('villa-view');
+  view.src = link.href;
+  view.alt = link.dataset.caption;
+  document.getElementById('villa-full').href = link.href;
+  document.getElementById('villa-caption').textContent = view.alt;
+  villaLinks.forEach(item => item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','true');
+}));
 </script>
 </body>
 </html>
