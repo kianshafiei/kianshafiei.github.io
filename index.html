@@ -101,6 +101,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 .media .row img,.media .row video{width:100%;height:min(16vh,150px);object-fit:cover;border-radius:3px;background:#fff}
 .media .row.contain img{object-fit:contain}
 #p00 .media .main{height:auto;aspect-ratio:16/9;object-fit:cover}
+#pbpc .media .main{height:auto;aspect-ratio:16/9;object-fit:cover;background:#3f4a6b}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0}
 .tags span{font-size:.76rem;padding:4px 10px;border-radius:999px;background:rgba(31,58,138,.08);color:var(--navy);font-weight:600}
 .stats{display:flex;gap:28px;margin:1.1em 0}
@@ -311,20 +312,42 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
     <h2 class="rv d1" style="margin-bottom:.2em">Selected work</h2>
     <p class="lead rv d1" style="margin-bottom:1.2em">AI and computational design first, then architecture, interiors and visualisation.</p>
     <div class="toc-grid">
-      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_stair_access_concept.webp" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
-      <a class="toc-item rv d1" href="#p01"><img src="assets/img/shading.jpg" alt="" loading="lazy"><span class="tn">02</span><span class="cap"><span class="tt">Daylight surrogate</span><span class="tk">AI + parametric façade</span></span></a>
-      <a class="toc-item rv d1" href="#p02"><img src="assets/img/gugg_render.jpg" alt="" loading="lazy"><span class="tn">03</span><span class="cap"><span class="tt">Parametric Guggenheim Bilbao</span><span class="tk">Complex geometry from open data</span></span></a>
-      <a class="toc-item rv d1" href="#p07"><img src="assets/img/villa-frame.webp" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
-      <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">05</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
-      <a class="toc-item rv d1" href="#p04"><img src="assets/img/stone.jpg" alt="" loading="lazy"><span class="tn">06</span><span class="cap"><span class="tt">Stone façade</span><span class="tk">Constraint → rule</span></span></a>
-      <a class="toc-item rv d2" href="#p05"><img src="assets/img/bridge.jpg" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Bridge roof skin</span><span class="tk">Commercial complex</span></span></a>
-      <a class="toc-item rv d3" href="#p09"><img src="assets/img/fd_1.jpg" alt="" loading="lazy"><span class="tn">08</span><span class="cap"><span class="tt">Apartment façade</span><span class="tk">Visualisation · residential</span></span></a>
-      <a class="toc-item rv d3" href="#p10"><img src="assets/img/fn_main.jpg" alt="" loading="lazy"><span class="tn">09</span><span class="cap"><span class="tt">Residential façade at night</span><span class="tk">Visualisation · lighting</span></span></a>
-      <a class="toc-item rv d3" href="#p11"><img src="assets/img/ri_main.jpg" alt="" loading="lazy"><span class="tn">10</span><span class="cap"><span class="tt">Living, dining and kitchen</span><span class="tk">Visualisation · residential interior</span></span></a>
-      <a class="toc-item rv d3" href="#p12"><img src="assets/img/rs_main.jpg" alt="" loading="lazy"><span class="tn">11</span><span class="cap"><span class="tt">Electronics store</span><span class="tk">Visualisation · retail interior</span></span></a>
-      <a class="toc-item rv d4" href="#p13"><img src="assets/img/ba_main.jpg" alt="" loading="lazy"><span class="tn">12</span><span class="cap"><span class="tt">Bathrooms, three schemes</span><span class="tk">Visualisation · bathrooms</span></span></a>
-      <a class="toc-item rv d4 grid" href="#code"><img src="assets/img/symbol_grid.jpg" alt="" loading="lazy"><span class="tn">13</span><span class="cap"><span class="tt">More AI projects</span><span class="tk">Machine learning · on GitHub</span></span></a>
+      <a class="toc-item rv d1" href="#pbpc"><img src="assets/img/bpc_thumb.jpg" alt="" loading="lazy"><span class="tn">01</span><span class="cap"><span class="tt">Building Performance Copilot</span><span class="tk">AI agent · sensor data · Revit</span></span></a>
+      <a class="toc-item rv d1" href="#p00"><img src="assets/img/ra_stair_access_concept.webp" alt="" loading="lazy"><span class="tn">02</span><span class="cap"><span class="tt">Design agent in Revit</span><span class="tk">AI agent · Revit · Approved Documents</span></span></a>
+      <a class="toc-item rv d1" href="#p01"><img src="assets/img/shading.jpg" alt="" loading="lazy"><span class="tn">03</span><span class="cap"><span class="tt">Daylight surrogate</span><span class="tk">AI + parametric façade</span></span></a>
+      <a class="toc-item rv d1" href="#p02"><img src="assets/img/gugg_render.jpg" alt="" loading="lazy"><span class="tn">04</span><span class="cap"><span class="tt">Parametric Guggenheim Bilbao</span><span class="tk">Complex geometry from open data</span></span></a>
+      <a class="toc-item rv d1" href="#p07"><img src="assets/img/villa-frame.webp" alt="" loading="lazy"><span class="tn">05</span><span class="cap"><span class="tt">Villa 001</span><span class="tk">Design → construction</span></span></a>
+      <a class="toc-item rv d1" href="#p03"><img src="assets/img/tl_render.jpg" alt="" loading="lazy"><span class="tn">06</span><span class="cap"><span class="tt">Tantallon coastal library &amp; café</span><span class="tk">AI in the design workflow</span></span></a>
+      <a class="toc-item rv d1" href="#p04"><img src="assets/img/stone.jpg" alt="" loading="lazy"><span class="tn">07</span><span class="cap"><span class="tt">Stone façade</span><span class="tk">Constraint → rule</span></span></a>
+      <a class="toc-item rv d2" href="#p05"><img src="assets/img/bridge.jpg" alt="" loading="lazy"><span class="tn">08</span><span class="cap"><span class="tt">Bridge roof skin</span><span class="tk">Commercial complex</span></span></a>
+      <a class="toc-item rv d3" href="#p09"><img src="assets/img/fd_1.jpg" alt="" loading="lazy"><span class="tn">09</span><span class="cap"><span class="tt">Apartment façade</span><span class="tk">Visualisation · residential</span></span></a>
+      <a class="toc-item rv d3" href="#p10"><img src="assets/img/fn_main.jpg" alt="" loading="lazy"><span class="tn">10</span><span class="cap"><span class="tt">Residential façade at night</span><span class="tk">Visualisation · lighting</span></span></a>
+      <a class="toc-item rv d3" href="#p11"><img src="assets/img/ri_main.jpg" alt="" loading="lazy"><span class="tn">11</span><span class="cap"><span class="tt">Living, dining and kitchen</span><span class="tk">Visualisation · residential interior</span></span></a>
+      <a class="toc-item rv d3" href="#p12"><img src="assets/img/rs_main.jpg" alt="" loading="lazy"><span class="tn">12</span><span class="cap"><span class="tt">Electronics store</span><span class="tk">Visualisation · retail interior</span></span></a>
+      <a class="toc-item rv d4" href="#p13"><img src="assets/img/ba_main.jpg" alt="" loading="lazy"><span class="tn">13</span><span class="cap"><span class="tt">Bathrooms, three schemes</span><span class="tk">Visualisation · bathrooms</span></span></a>
+      <a class="toc-item rv d4 grid" href="#code"><img src="assets/img/symbol_grid.jpg" alt="" loading="lazy"><span class="tn">14</span><span class="cap"><span class="tt">More AI projects</span><span class="tk">Machine learning · on GitHub</span></span></a>
       <a class="toc-item rv d4 plain cvt" href="#cv"><span class="tn">CV</span><span class="cap"><span class="tt">Experience, education and tools</span><span class="tk">Curriculum vitae</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · BUILDING PERFORMANCE COPILOT -->
+<section id="pbpc" class="slide proj" data-title="Building Performance Copilot">
+  <div class="inner">
+    <div class="media rv">
+      <video class="main" src="assets/img/bpc_film.mp4" poster="assets/img/bpc_poster.jpg" controls playsinline preload="metadata" aria-label="Building Performance Copilot, 90-second film"></video>
+      <div class="row"><a href="assets/img/bpc_query.jpg" target="_blank" rel="noopener"><img src="assets/img/bpc_query.jpg" alt="A plain-English question answered with the query and evidence behind it" loading="lazy"></a><a href="assets/img/bpc_cant.jpg" target="_blank" rel="noopener"><img src="assets/img/bpc_cant.jpg" alt="The agent refusing a question the data cannot answer, and flagging an unverified figure" loading="lazy"></a><a href="assets/img/bpc_revit.jpg" target="_blank" rel="noopener"><img src="assets/img/bpc_revit.jpg" alt="Findings written into the rooms of the SDE4 Revit model" loading="lazy"></a></div>
+    </div>
+    <div>
+      <div class="num rv">01</div>
+      <div class="kicker rv d1">AI agent · sensor data · Revit</div>
+      <h2 class="rv d1">Building Performance Copilot</h2>
+      <p class="lead rv d2">Buildings record how they are really used, but the answers stay buried in sensor logs. I built an agent that answers plain-English questions about SDE4, a net-zero building in Singapore, from measured data only. The model plans, tested Python calculates, and every figure comes with the query behind it. Findings go back into the building's Revit model.</p>
+      <div class="stats rv d3"><div><b>55%</b><small>of one lecture room's electricity used while it was empty</small></div><div><b>26/32</b><small>on a test set built to catch errors and false answers</small></div><div><b>Refuses</b><small>answers the data can't support</small></div></div>
+      <div class="tags rv d3"><span>LLM agents</span><span>Python</span><span>DuckDB</span><span>Revit API</span><span>Docker</span><span>Evaluation</span></div>
+      <p class="note rv d4" style="margin:0 0 .8em">Data: ROBOD, National University of Singapore, Sep to Dec 2021. The film uses the building's published Revit model.</p>
+      <a class="link rv d4" href="https://building-performance-copilot.onrender.com/ask.html" target="_blank" rel="noopener">Ask the copilot (live demo) →</a><br>
+      <a class="link rv d4" href="https://github.com/kianshafiei/building-performance-copilot" target="_blank" rel="noopener">Code and evaluation on GitHub →</a>
     </div>
   </div>
 </section>
@@ -337,7 +360,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><video src="assets/img/ra_demo.mp4" poster="assets/img/ra_demo_poster.jpg" controls playsinline preload="metadata" aria-label="Actual Revit agent run on the original test model"></video><a href="assets/img/ra_stair_access_plan.png" target="_blank" rel="noopener"><img src="assets/img/ra_stair_access_plan.png" alt="Conceptual circulation correction: hall to door to guarded landing to stair" loading="lazy" style="object-fit:contain;background:#f7f6f2"></a><a href="assets/img/ra_comments.jpg" target="_blank" rel="noopener"><img src="assets/img/ra_comments.jpg" alt="Actual verdict written into a door's properties in Revit" loading="lazy" style="object-fit:contain;background:#fff"></a></div>
     </div>
     <div>
-      <div class="num rv">01</div>
+      <div class="num rv">02</div>
       <div class="kicker rv d1">AI agent · Revit · Approved Documents</div>
       <h2 class="rv d1">Design agent in Revit</h2>
       <p class="lead rv d2">Checking doors, stairs and guarding against regulations by hand is slow and easy to miss. I built a C# Revit add-in that reads the model, checks elements against the relevant rules, and marks each pass, fail or review. An LLM selects a check and cites its clause; tested code performs the calculations. I tested it on Villa 001.</p>
@@ -359,7 +382,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/dsur_curve.jpg" alt="Curved façade with the AI daylight map on the top floor" loading="lazy"><img src="assets/img/dsur_steps.gif" alt="The curved façade built step by step in Rhino and Grasshopper" loading="lazy"><img src="assets/img/dsur_acc.jpg" alt="Surrogate accuracy against the simulator" loading="lazy" style="object-fit:contain;background:#fff"></div>
     </div>
     <div>
-      <div class="num rv">02</div>
+      <div class="num rv">03</div>
       <div class="kicker rv d1">AI + parametric façade</div>
       <h2 class="rv d1">Daylight surrogate</h2>
       <p class="lead rv d2">A curved office façade needed shading that responds to each bay's orientation. I trained a neural network on 4,000 simulated designs to predict daylight and solar gain, then used it to tune louvres and fins bay by bay in Grasshopper and Dynamo for Revit.</p>
@@ -378,7 +401,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/gugg_steps.gif" alt="The museum built up step by step" loading="lazy"><img src="assets/img/gugg_final.jpg" alt="The parametric model in Rhino" loading="lazy"><img src="assets/img/gugg_rhino.jpg" alt="Rhino and Grasshopper with the definition" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">03</div>
+      <div class="num rv">04</div>
       <div class="kicker rv d1">Complex geometry from open data</div>
       <h2 class="rv d1">Parametric Guggenheim Bilbao</h2>
       <p class="lead rv d2">The museum rebuilt from OpenStreetMap footprints with one rule: orthogonal parts become limestone blocks, free-form parts become lofted titanium volumes controlled by belly, pinch, rise, lean and twist, with a panel skin of about 15,600 scales.</p>
@@ -406,7 +429,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="villa-story-control"><small>Construction progress → design intent · different site viewpoints</small><button id="villa-toggle" type="button" aria-pressed="false">Pause sequence</button></div>
     </div>
     <div class="rv d1">
-      <div class="num">04</div>
+      <div class="num">05</div>
       <div class="kicker">Built work · residential</div>
       <h2>Villa 001</h2>
       <p class="lead">From Revit design and construction drawings to the building taking shape on site. These photographs trace the concrete frame, landscape works, cladding and glazing. The last image is the design visualisation, showing the intended completed scheme.</p>
@@ -442,7 +465,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><a href="assets/img/tl_1.jpg" target="_blank"><img src="assets/img/tl_1.jpg" alt="Board 1: the building is not seen, it is discovered" loading="lazy"></a><img src="assets/img/croft_models.jpg" alt="3D models retrieved by CROFT for the brief" loading="lazy" style="object-fit:contain;background:#fff"><a href="assets/img/tl_3.jpg" target="_blank"><img src="assets/img/tl_3.jpg" alt="Board 3: the carved section and the AI workflow" loading="lazy"></a></div>
     </div>
     <div>
-      <div class="num rv">05</div>
+      <div class="num rv">06</div>
       <div class="kicker rv d1">AI in the design workflow · MSc research 85% · Archibest honourable mention</div>
       <h2 class="rv d1">Tantallon coastal library &amp; café</h2>
       <p class="lead rv d2">For my MSc project, I designed a library and café set into the clifftop facing Tantallon Castle. I also built CROFT: an LLM workflow that turns a brief into 3D precedent searches, retrieves models through the Sketchfab API, and asks the designer to accept or reject each result. I logged twelve design interactions, rejected three directions, and checked the final concept against six rules from the Hebridean blackhouse.</p>
@@ -460,7 +483,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row contain"><img src="assets/img/stone_axo.jpg" alt="Panel nesting on the stone slab" loading="lazy"><img src="assets/img/stone_grid.jpg" alt="Selected panels in the façade bay" loading="lazy"><img src="assets/img/stone_detail.jpg" alt="Chamfered corners forming a diamond void" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">06</div>
+      <div class="num rv">07</div>
       <div class="kicker rv d1">Constraint → rule</div>
       <h2 class="rv d1">Stone façade</h2>
       <p class="lead rv d2">Chamfered stone panels had to be cut from fixed slab sizes, and every offcut is stone paid for and wasted. I set the layout up in Grasshopper with slab size and panel profile as inputs, compared aligned, rotated, staggered and mixed nesting, and carried the selected layout onto the façade.</p>
@@ -477,7 +500,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/bridge_cafe.jpg" alt="Café inside the bridge under the roof skin" loading="lazy"><img src="assets/img/bridge_wide.jpg" alt="Bridge seen from the plaza" loading="lazy"><img src="assets/img/hero.jpg" alt="Sketch and render of the bridge" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">07</div>
+      <div class="num rv">08</div>
       <div class="kicker rv d1">Commercial complex</div>
       <h2 class="rv d1">Bridge roof skin</h2>
       <p class="lead rv d2">A bridge links two buildings and holds a café. The pedestrian route had to stay level while the roof skin rises smoothly above the supporting truss. I compared roof profiles against those fixed constraints in Grasshopper, then coordinated the layers as one model in Revit.</p>
@@ -500,7 +523,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/fd_2.jpg" alt="Façade, corner view" loading="lazy"><img src="assets/img/fd_3.jpg" alt="Façade, street level" loading="lazy"><img src="assets/img/night1.jpg" alt="Night façade" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">08</div>
+      <div class="num rv">09</div>
       <div class="kicker rv d1">Visualisation · residential</div>
       <h2 class="rv d1">Apartment façade</h2>
       <p class="lead rv d2">A mid-rise residential façade of stepped white frames and planted balconies, shown in its street context from three viewpoints.</p>
@@ -516,7 +539,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/fn_2.jpg" alt="Entrance at night" loading="lazy"><img src="assets/img/fn_3.jpg" alt="Façade detail" loading="lazy"><img src="assets/img/fn_4.jpg" alt="Upper storeys" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">09</div>
+      <div class="num rv">10</div>
       <div class="kicker rv d1">Visualisation · lighting</div>
       <h2 class="rv d1">Residential façade at night</h2>
       <p class="lead rv d2">Recessed linear lighting traces the façade's stepped frames and fluted panels, studied from the street and in close-up.</p>
@@ -532,7 +555,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/ri_2.jpg" alt="Kitchen and dining" loading="lazy"><img src="assets/img/ri_3.jpg" alt="Kitchen" loading="lazy"><img src="assets/img/kit2.jpg" alt="Kitchen joinery" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">10</div>
+      <div class="num rv">11</div>
       <div class="kicker rv d1">Visualisation · residential interior</div>
       <h2 class="rv d1">Living, dining and kitchen</h2>
       <p class="lead rv d2">A residential interior: sculpted ceiling coves, a feature pendant, a dark joinery wall and a kitchen island, with day and evening lighting.</p>
@@ -548,7 +571,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/rs_2.jpg" alt="Display joinery" loading="lazy"><img src="assets/img/rs_3.jpg" alt="Headphone wall" loading="lazy"><img src="assets/img/rs_4.jpg" alt="Arched feature wall" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">11</div>
+      <div class="num rv">12</div>
       <div class="kicker rv d1">Visualisation · retail interior</div>
       <h2 class="rv d1">Electronics store</h2>
       <p class="lead rv d2">A retail fit-out in timber joinery and white render: display niches, product tables and an arched feature wall.</p>
@@ -564,7 +587,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
       <div class="row"><img src="assets/img/ba_2.jpg" alt="Stone bathroom" loading="lazy"><img src="assets/img/ba_3.jpg" alt="Stone vanity" loading="lazy"><img src="assets/img/ba_4.jpg" alt="Terrazzo bathroom" loading="lazy"></div>
     </div>
     <div>
-      <div class="num rv">12</div>
+      <div class="num rv">13</div>
       <div class="kicker rv d1">Visualisation · bathrooms</div>
       <h2 class="rv d1">Bathrooms, three schemes</h2>
       <p class="lead rv d2">Three bathroom schemes from dark stone and backlit panels to pale terrazzo and blue tiling, each with its own lighting.</p>
@@ -578,7 +601,7 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <!-- 11 · CODE -->
 <section class="slide" id="code" data-title="Code">
   <div class="inner">
-    <div class="num rv">13</div>
+    <div class="num rv">14</div>
     <div class="kicker rv d1">Machine learning · tested · on GitHub</div>
     <h2 class="rv d1" style="margin-bottom:0">More AI projects</h2>
     <div class="cards">
