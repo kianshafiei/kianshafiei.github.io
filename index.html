@@ -20,7 +20,7 @@
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html{scroll-snap-type:y proximity}
 body{font-family:Plex,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .top .mark{height:22px;width:auto;color:inherit}
@@ -28,7 +28,7 @@ body.on-dark .top{color:#fff;mix-blend-mode:normal}
 img{display:block;max-width:100%}
 
 /* ---------- slides ---------- */
-.slide{position:sticky;top:0;min-height:100vh;height:100vh;scroll-snap-align:start;overflow:hidden;
+.slide{position:relative;min-height:100vh;height:100vh;scroll-snap-align:start;overflow:hidden;
   background:var(--paper);display:flex;align-items:center;padding:var(--pad);
   box-shadow:0 -24px 48px rgba(26,29,35,.10)}
 .slide:nth-of-type(even){background:var(--paper-2)}
@@ -378,14 +378,14 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
 <section id="p01" class="slide proj" data-title="Daylight surrogate">
   <div class="inner">
     <div class="media portrait-set rv">
-      <img class="main" src="assets/img/shading.jpg" alt="Curved office façade with shading that changes with orientation" loading="lazy">
+      <video class="main" src="assets/img/dsur_kinetic.mp4" poster="assets/img/dsur_kinetic_poster.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Concept simulation: louvres tilting with the sun through the day, not a built project"></video>
       <div class="row"><img src="assets/img/dsur_curve.jpg" alt="Curved façade with the AI daylight map on the top floor" loading="lazy"><img src="assets/img/dsur_steps.gif" alt="The curved façade built step by step in Rhino and Grasshopper" loading="lazy"><img src="assets/img/dsur_acc.jpg" alt="Surrogate accuracy against the simulator" loading="lazy" style="object-fit:contain;background:#fff"></div>
     </div>
     <div>
       <div class="num rv">03</div>
       <div class="kicker rv d1">AI + parametric façade</div>
       <h2 class="rv d1">Daylight surrogate</h2>
-      <p class="lead rv d2">A curved office façade needed shading that responds to each bay's orientation. I trained a neural network on 4,000 simulated designs to predict daylight and solar gain, then used it to tune louvres and fins bay by bay in Grasshopper and Dynamo for Revit.</p>
+      <p class="lead rv d2">A curved office façade needed shading that responds to each bay's orientation. I trained a neural network on 4,000 simulated designs to predict daylight and solar gain, then used it to tune louvres and fins bay by bay in Grasshopper and Dynamo for Revit. The film is a concept of the next step: louvres that move with the sun, driven by live sensor data.</p>
       <div class="stats rv d3"><div><b>0.997</b><small>R² on unseen designs</small></div><div><b>~55×</b><small>faster than the simulator</small></div><div><b>8 bays</b><small>optimised in ~1 s</small></div></div>
       <div class="tags rv d3"><span>Rhino 8</span><span>Grasshopper</span><span>Dynamo</span><span>Python</span><span>Neural network</span><span>Optimisation</span></div>
       <a class="link rv d4" href="https://github.com/kianshafiei/daylight-surrogate" target="_blank" rel="noopener">Code and method on GitHub →</a>
@@ -708,6 +708,11 @@ p.lead{font-size:clamp(1rem,1.35vw,1.2rem);color:var(--muted);max-width:40em}
   if (!playing) { toggle.textContent = 'Play sequence'; toggle.setAttribute('aria-pressed', 'true'); }
   show(0);
 })();
+</script>
+<script>
+(function(){var vs=document.querySelectorAll('video[data-autoplay]');if(!vs.length)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){})}else{e.target.pause()}})},{threshold:.3});
+vs.forEach(function(v){io.observe(v)});})();
 </script>
 </body>
 </html>
